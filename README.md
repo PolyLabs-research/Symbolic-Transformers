@@ -1,14 +1,25 @@
 # Symbolic Transformers
 
-**Tiny Transformers for First-Order Logic — Edge-Deployable, Interpretable, Data-Efficient**
+Small models that learn to predict the next symbol in a first-order logic formula.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tripptytrip/Symbolic-Transformers/blob/main/train_symbolic_transformer.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PolyLabs-research/Symbolic-Transformers/blob/main/train_symbolic_transformer.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 ---
 
-![Screencast](Screencast%20from%2021-12-25%2022_22_36.gif)
+**How can a model with just 625 number tokens name variable 700?** The first token tells us the next digits name a variable. Each digit fits on a 25 × 25 grid. The position of the grid tells us how much each filled cell is worth.
+
+![VAR 700 becomes token IDs 653, 1 and 75. One cell in the first grid counts for 625 and three full rows in the second add 75.](figures/variable-700.svg)
+
+Try the [vocabulary encoder](utils/vocabulary.py) with `VAR 12`. It returns `[653, 12]`. For `VAR 700` it returns `[653, 1, 75]`, because 700 = 1 × 625 + 75. The grids illustrate the digits. The original model learns from token IDs.
+
+<details>
+<summary>Watch the model predict the next symbol</summary>
+
+![Interactive demonstration of next-token probabilities for a logical expression](Screencast%20from%2021-12-25%2022_22_36.gif)
+
+</details>
 
 ## Who is this for?
 
@@ -20,7 +31,7 @@
 
 ## What this is NOT (yet)
 
-- ❌ Not a full theorem prover, its very much a toy in its presant state
+- ❌ This small experimental model predicts symbols. A full theorem prover is outside its scope.
 - ❌ Not a verified proof pipeline (no external prover integration yet)
 - ❌ Not trained on natural language — this is formal-symbol sequence learning
 - ❌ Not claiming to replace grammars for pure syntax checking
@@ -50,13 +61,13 @@ Instead of high-dimensional continuous embeddings (768-4096 dims × 50K tokens),
 
 - **Compositional category tokens**: `VAR 12 → [VAR, 12]`, `VAR 700 → [VAR, 1, 75]` — a category token followed by base-625 digits, so a finite vocabulary names unlimited variables
 - **Compact vocabulary**: 671 tokens (625 numerals + 37 operator glyphs + 9 special tokens)
-- **Symbolic grounding**: Each numeral has a corresponding 25×25 grid pattern via [base-625](https://github.com/tripptytrip/base-625)
+- **Symbolic grounding**: Each numeral has a corresponding 25×25 grid pattern via [base-625](https://github.com/PolyLabs-research/base-625)
 
 **Result:** A **2.2 MB model** that runs on edge devices and learns FOL syntax rules with near-perfect accuracy.
 
 ### How base-625 fits in
 
-The companion repo [**base-625**](https://github.com/tripptytrip/base-625) provides a 25×25 glyph/grid system for visual symbol representations.
+The companion repo [**base-625**](https://github.com/PolyLabs-research/base-625) provides a 25×25 glyph/grid system for visual symbol representations.
 
 **Current status:** The original model trains on **discrete token IDs** (learned embeddings) and uses the grids only for rendering and inspection. The `grid_linear` and `grid_conv` embedding arms (see [Making the grids matter](#-making-the-grids-matter)) feed the 25×25 panels into the model directly, so the question "do the grids help?" is now a flag on the trainer rather than a future plan.
 
@@ -68,12 +79,12 @@ The companion repo [**base-625**](https://github.com/tripptytrip/base-625) provi
 
 No local setup required — GPU training in your browser:
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tripptytrip/Symbolic-Transformers/blob/main/train_symbolic_transformer.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PolyLabs-research/Symbolic-Transformers/blob/main/train_symbolic_transformer.ipynb)
 
 ### Option 2: Local Installation
 
 ```bash
-git clone https://github.com/tripptytrip/Symbolic-Transformers.git
+git clone https://github.com/PolyLabs-research/Symbolic-Transformers.git
 cd Symbolic-Transformers
 pip install torch numpy tqdm rich
 python quickstart.py
@@ -467,8 +478,8 @@ Symbolic-Transformers/
 
 ## 🔗 Related Projects
 
-- [**base-625**](https://github.com/tripptytrip/base-625) — The 25×25 glyph/grid symbol system used for visual grounding
-- [**Quantum Rat**](https://github.com/tripptytrip/quantum-rat) — Computational neuroethology platform (related research)
+- [**base-625**](https://github.com/PolyLabs-research/base-625) — The 25×25 glyph/grid symbol system used for visual grounding
+- [**Quantum Rat**](https://github.com/PolyLabs-research/quantum-rat) — Computational neuroethology platform (related research)
 
 ---
 
@@ -480,7 +491,7 @@ Symbolic-Transformers/
   title = {Symbolic Transformers: Tiny Models for First-Order Logic 
            with Compositional Token Design},
   year = {2025},
-  url = {https://github.com/tripptytrip/Symbolic-Transformers},
+  url = {https://github.com/PolyLabs-research/Symbolic-Transformers},
   note = {569K-parameter model reaching 58.3\% next-symbol accuracy on random FOL formulas (ceiling 58.4\%)}
 }
 ```
@@ -507,7 +518,7 @@ MIT License — see [LICENSE](LICENSE)
 
 ## 📞 Contact
 
-- **Issues:** [GitHub Issues](https://github.com/tripptytrip/Symbolic-Transformers/issues)
+- **Issues:** [GitHub Issues](https://github.com/PolyLabs-research/Symbolic-Transformers/issues)
 - **X/Twitter:** [@_trippitytrip_](https://x.com/_trippitytrip)
 
 ---

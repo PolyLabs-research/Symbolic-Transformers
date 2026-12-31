@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="406" viewBox="0 0 1040 406" role="img" aria-labelledby="t d">
+  <title id="t">How does a variable get a name?</title>
+  <desc id="d">The token for VAR is 653. Index 700 needs the digits 1 and 75 in base 625. One cell lights up in the first 25 by 25 grid and three rows of 25 light up in the next.</desc>
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" rx="1.5" fill="#37475e"/>
+    </pattern>
+    <pattern id="lit" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" rx="1.5" fill="#65ebcc"/>
+    </pattern>
+  </defs>
+  <rect width="1040" height="406" rx="24" fill="#0e1b30"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#eff6ff">
+    <text x="50" y="73" font-size="21" letter-spacing="2" fill="#b0bed2" font-weight="bold">VARIABLE INDEX</text>
+    <text x="45" y="154" font-size="71" font-weight="bold">VAR <tspan fill="#65ebcc">700</tspan></text>
+    <text x="50" y="222" font-size="35"><tspan fill="#65ebcc">1</tspan> × 625 + <tspan fill="#65ebcc">75</tspan></text>
+    <path d="M50 260H400" stroke="#42546b" stroke-width="2"/>
+    <text x="50" y="317" font-size="26" fill="#bdcada">Token IDs</text>
+    <text x="50" y="366" font-size="36" font-family="DejaVu Sans Mono,monospace">[653, <tspan fill="#65ebcc">1</tspan>, <tspan fill="#65ebcc">75</tspan>]</text>
+    <g text-anchor="middle">
+      <text x="590" y="57" font-size="25" font-weight="bold">625s place</text>
+      <text x="878" y="57" font-size="25" font-weight="bold">Units place</text>
+      <!-- Grid boundaries and filled rows align to the 9-unit tile repeat. -->
+      <rect x="477" y="90" width="225" height="225" fill="url(#dots)"/>
+      <rect x="765" y="90" width="225" height="225" fill="url(#dots)"/>
+      <rect x="477" y="90" width="9" height="9" fill="url(#lit)"/>
+      <rect x="765" y="90" width="225" height="27" fill="url(#lit)"/>
+      <circle cx="480.5" cy="93.5" r="10" fill="none" stroke="#65ebcc" stroke-width="2"/>
+      <text x="590" y="362" font-size="26" fill="#65ebcc" font-weight="bold">1 cell</text>
+      <text x="878" y="362" font-size="26" fill="#65ebcc" font-weight="bold">3 × 25 cells</text>
+    </g>
+  </g>
+</svg>
